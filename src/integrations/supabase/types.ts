@@ -21,6 +21,7 @@ export type Database = {
           question_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -43,12 +44,13 @@ export type Database = {
           mode: string
           score: number
           subject: string
-          topic_breakdown: Json
+          topic_breakdown: NonNullable<Json>
           total: number
           user_id: string
           wrong_ids: string[]
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exam: string
@@ -56,7 +58,7 @@ export type Database = {
           mode: string
           score: number
           subject: string
-          topic_breakdown?: Json
+          topic_breakdown?: NonNullable<Json>
           total: number
           user_id?: string
           wrong_ids?: string[]
@@ -69,7 +71,7 @@ export type Database = {
           mode?: string
           score?: number
           subject?: string
-          topic_breakdown?: Json
+          topic_breakdown?: NonNullable<Json>
           total?: number
           user_id?: string
           wrong_ids?: string[]
@@ -85,6 +87,7 @@ export type Database = {
           skill_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           issued_at?: string
@@ -109,6 +112,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           created_at?: string
@@ -133,6 +137,7 @@ export type Database = {
           skill_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -163,6 +168,7 @@ export type Database = {
           topic: string
           uploader_id: string
         }
+        ComputedFields: never
         Insert: {
           course: string
           created_at?: string
@@ -200,6 +206,7 @@ export type Database = {
           streak_count: number
           user_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -227,6 +234,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -251,6 +259,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -275,7 +284,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       make_teacher: { Args: { _email: string }; Returns: boolean }
     }
     Enums: {
