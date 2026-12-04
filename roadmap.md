@@ -1,4 +1,5 @@
 # LEARN MORE roadmap
+- [ ] Resume unfinished Languages, Tutor photo/voice, full public-domain books, and Netlify verification
 - [x] Accounts (email + Google), light/dark, mobile nav
 - [x] CBT practice + exam mode, scoring, bookmarks, retry wrong, explain
 - [x] AI Tutor (threaded chats saved on the phone)
