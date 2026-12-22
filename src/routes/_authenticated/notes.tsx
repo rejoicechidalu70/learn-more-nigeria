@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { SimpleMarkdown } from "@/components/simple-markdown";
 import { LEVELS, SAMPLE_NOTES, SUBJECTS_BY_LEVEL, type NoteLevel, type SampleNote } from "@/lib/data/notes";
+import { LESSON_NOTE_BODIES } from "@/lib/data/lesson-note-bodies";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/notes")({
@@ -50,7 +52,11 @@ function NotesPage() {
 
   const term = q.trim().toLowerCase();
   const match = (s: string[]) => !term || s.join(" ").toLowerCase().includes(term);
-  const samples = SAMPLE_NOTES.filter((n) => (term ? true : n.level === level && (!subject || n.subject === subject)) && match([n.title, n.subject, n.course, n.topic]));
+  const expandedNotes = SAMPLE_NOTES.map((note) => ({
+    ...note,
+    body: LESSON_NOTE_BODIES[note.id] ?? note.body,
+  }));
+  const samples = expandedNotes.filter((n) => (term ? true : n.level === level && (!subject || n.subject === subject)) && match([n.title, n.subject, n.course, n.topic]));
   const files = uploaded.filter((n) => n.status === "approved" && (term ? true : n.level === level && (!subject || n.subject === subject)) && match([n.title, n.subject, n.course, n.topic]));
   const mine = uploaded.filter((n) => n.status !== "approved");
 
@@ -128,10 +134,10 @@ function NotesPage() {
       )}
 
       <Dialog open={!!view} onOpenChange={(o) => !o && setView(null)}>
-        <DialogContent>
+        <DialogContent className="max-h-[90dvh] overflow-y-auto">
           <DialogHeader><DialogTitle>{view?.title}</DialogTitle></DialogHeader>
           <p className="text-xs text-muted-foreground">{view?.level} › {view?.subject} › {view?.course} › {view?.topic}</p>
-          <p className="whitespace-pre-wrap text-sm">{view?.body}</p>
+          <SimpleMarkdown>{view?.body ?? ""}</SimpleMarkdown>
         </DialogContent>
       </Dialog>
       <UploadDialog open={uploadOpen} onClose={() => setUploadOpen(false)} onDone={() => qc.invalidateQueries({ queryKey: ["notes"] })} />
