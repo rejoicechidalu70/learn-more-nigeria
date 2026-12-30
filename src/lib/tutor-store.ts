@@ -1,4 +1,5 @@
 import type { UIMessage } from "ai";
+import type { TutorLanguage } from "./data/tutor-languages";
 
 export type TutorThread = {
   id: string;
@@ -6,7 +7,7 @@ export type TutorThread = {
   updatedAt: number;
   level: "secondary" | "university";
   subject: string;
-  language: "english" | "pidgin";
+  language: TutorLanguage;
   messages: UIMessage[];
   pending?: string; // first message to auto-send
 };

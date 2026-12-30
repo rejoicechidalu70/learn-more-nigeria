@@ -11,6 +11,7 @@ import { SimpleMarkdown } from "@/components/simple-markdown";
 import { PromptInput, PromptInputFooter, PromptInputSubmit, PromptInputTextarea } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { getThread, updateThread, type TutorThread } from "@/lib/tutor-store";
+import { getTutorLanguage } from "@/lib/data/tutor-languages";
 import { supabase } from "@/integrations/supabase/client";
 import logo from "@/assets/logo.png";
 
@@ -135,7 +136,7 @@ function ChatWindow({ thread }: { thread: TutorThread }) {
         <img src={logo} alt="" width={28} height={28} className="size-7" />
         <div className="min-w-0">
           <p className="truncate text-sm font-bold">Teacher Ada</p>
-          <p className="text-xs text-muted-foreground">{thread.subject} · {thread.level} · {thread.language === "pidgin" ? "Pidgin" : "English"}</p>
+          <p className="text-xs text-muted-foreground">{thread.subject} · {thread.level} · {getTutorLanguage(thread.language).label}</p>
         </div>
       </div>
       <Conversation className="flex-1">

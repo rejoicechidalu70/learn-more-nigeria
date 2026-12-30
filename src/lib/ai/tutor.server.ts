@@ -1,6 +1,7 @@
 import { createOpenAI } from "@ai-sdk/openai";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { createClient } from "@supabase/supabase-js";
+import { getTutorLanguage } from "../data/tutor-languages";
 import {
   createLovableAiGatewayRunIdFetch,
   getLovableAiGatewayRunId,
@@ -13,7 +14,7 @@ function systemPrompt(o: { level: string; subject: string; language: string }) {
   return `You are "Teacher Ada", the friendly AI tutor inside LEARN MORE, an education app for Nigerian students.
 Student level: ${o.level === "university" ? "University undergraduate" : "Secondary school (JSS/SSS), preparing for WAEC, NECO and JAMB"}.
 Subject/course focus: ${o.subject}.
-Language: ${o.language === "pidgin" ? "Reply in simple Nigerian Pidgin English, keeping technical terms in standard English." : "Reply in simple, clear English."}
+Language: ${getTutorLanguage(o.language).instruction}
 
 How to teach:
 - Explain step by step, with short paragraphs, bullet points and worked examples. Use Nigerian everyday examples (naira, markets, danfo, jollof) where helpful.

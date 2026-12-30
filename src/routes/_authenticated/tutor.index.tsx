@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 import { MessageCircle, Plus, Trash2 } from "lucide-react";
 import { PageTitle } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { createThread, deleteThread, loadThreads, type TutorThread } from "@/lib/tutor-store";
 import { SUBJECTS } from "@/lib/data/questions";
+import { getTutorLanguage, isTutorLanguage, TUTOR_LANGUAGES, type TutorLanguage } from "@/lib/data/tutor-languages";
 import logo from "@/assets/logo.png";
 
 export const Route = createFileRoute("/_authenticated/tutor/")({
@@ -26,7 +28,7 @@ function TutorHome() {
   const [threads, setThreads] = useState<TutorThread[]>([]);
   const [level, setLevel] = useState<"secondary" | "university">("secondary");
   const [subject, setSubject] = useState("Mathematics");
-  const [language, setLanguage] = useState<"english" | "pidgin">("english");
+  const [language, setLanguage] = useState<TutorLanguage>("english");
   useEffect(() => setThreads(loadThreads()), []);
 
   const start = () => {
@@ -53,11 +55,15 @@ function TutorHome() {
         <div className="mb-4 flex flex-wrap gap-2">
           {list.map((s) => <button key={s} onClick={() => setSubject(s)} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${subject === s ? "border-primary bg-primary text-primary-foreground" : ""}`}>{s}</button>)}
         </div>
-        <p className="mb-2 text-sm font-bold">Language</p>
-        <div className="mb-4 grid grid-cols-2 gap-2">
-          <button onClick={() => setLanguage("english")} className={`rounded-xl border p-3 font-semibold ${language === "english" ? "border-success bg-success-soft text-success" : ""}`}>Simple English</button>
-          <button onClick={() => setLanguage("pidgin")} className={`rounded-xl border p-3 font-semibold ${language === "pidgin" ? "border-success bg-success-soft text-success" : ""}`}>Pidgin</button>
-        </div>
+        <p className="mb-2 text-sm font-bold">Teacher Ada’s reply language</p>
+        <Select value={language} onValueChange={(value) => { if (isTutorLanguage(value)) setLanguage(value); }}>
+          <SelectTrigger aria-label="Tutor response language" className="mb-4 h-12 w-full rounded-xl">
+            <SelectValue placeholder="Choose a language" />
+          </SelectTrigger>
+          <SelectContent position="popper">
+            {TUTOR_LANGUAGES.map((option) => <SelectItem key={option.id} value={option.id}>{option.label}</SelectItem>)}
+          </SelectContent>
+        </Select>
         <Button size="xl" className="w-full" onClick={start}><Plus /> Start new chat</Button>
       </div>
 
@@ -68,7 +74,7 @@ function TutorHome() {
           <div key={t.id} className="flex items-center gap-2 rounded-xl border bg-card p-3">
             <Link to="/tutor/$threadId" params={{ threadId: t.id }} className="min-w-0 flex-1">
               <p className="truncate font-semibold">{t.title}</p>
-              <p className="text-xs text-muted-foreground">{t.subject} · {t.language === "pidgin" ? "Pidgin" : "English"} · {new Date(t.updatedAt).toLocaleDateString()}</p>
+              <p className="text-xs text-muted-foreground">{t.subject} · {getTutorLanguage(t.language).label} · {new Date(t.updatedAt).toLocaleDateString()}</p>
             </Link>
             <Button variant="ghost" size="icon" aria-label="Delete chat" onClick={() => { deleteThread(t.id); setThreads(loadThreads()); }}><Trash2 /></Button>
           </div>
